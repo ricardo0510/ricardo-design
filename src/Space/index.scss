@@ -1,0 +1,8 @@
+@import '../../config/styles/variables.scss';
+
+.ricardo-space {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $padding-base;
+  align-items: center;
+}

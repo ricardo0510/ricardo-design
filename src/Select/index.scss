@@ -1,0 +1,94 @@
+@import '../../config/styles/variables.scss';
+
+.ricardo-select {
+  display: inline-flex;
+  position: relative;
+  width: 200px;
+  font-size: $font-size-base;
+
+  &-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: $padding-base;
+    border: 1px solid $boder-color-base;
+    border-radius: $border-radius-base;
+    background: #fff;
+    color: $text-color;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $primary-color;
+      box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    }
+  }
+
+  &-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-placeholder-text {
+    color: $text-color-placeholder;
+  }
+
+  &-arrow {
+    margin-left: 8px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid $text-color-secondary;
+  }
+
+  &-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid $boder-color-base;
+    border-radius: $border-radius-base;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  &-option {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    color: $text-color;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.08);
+    }
+
+    &-selected {
+      color: $primary-color;
+      background-color: rgba($primary-color, 0.1);
+    }
+
+    &-disabled {
+      color: $text-color-placeholder;
+      cursor: not-allowed;
+      background-color: transparent;
+    }
+  }
+
+  &-disabled {
+    .ricardo-select-control {
+      background-color: #f5f5f5;
+      color: $text-color-placeholder;
+      cursor: not-allowed;
+      &:hover {
+        border-color: $boder-color-base;
+        box-shadow: none;
+      }
+    }
+  }
+}

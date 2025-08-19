@@ -1,0 +1,142 @@
+@import '../../config/styles/variables.scss';
+
+.ricardo-modal {
+  position: fixed;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+
+  &-hidden {
+    display: none;
+  }
+
+  &-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: auto;
+  }
+
+  &-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    pointer-events: none;
+  }
+
+  &-content {
+    background: #fff;
+    border-radius: $border-radius-base;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    pointer-events: auto;
+    transform: translate(0, 0);
+  }
+
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid $boder-color-base;
+  }
+
+  &-title {
+    font-size: $font-size-lg;
+    color: $text-color;
+  }
+
+  &-close {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: $text-color-secondary;
+  }
+
+  &-body {
+    padding: 16px;
+    color: $text-color;
+  }
+
+  &-footer {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-top: 1px solid $boder-color-base;
+    justify-content: flex-end;
+  }
+
+  &-btn {
+    padding: 6px 14px;
+    border-radius: $border-radius-base;
+    font-size: $font-size-base;
+    border: 1px solid $boder-color-base;
+    background: #fff;
+    color: $text-color;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+    }
+  }
+
+  &-btn-primary {
+    background: $primary-color;
+    border-color: $primary-color;
+    color: #fff;
+    &:hover {
+      background: darken($primary-color, 6%);
+      border-color: darken($primary-color, 6%);
+    }
+  }
+
+  &-btn-loading {
+    opacity: 0.8;
+    cursor: not-allowed;
+  }
+
+  &-spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-top-color: #fff;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: ricardo-modal-spin 0.6s linear infinite;
+  }
+
+  &-animated &-content {
+    animation: ricardo-modal-fade-in 0.16s ease-out;
+  }
+
+  &-fullscreen {
+    .ricardo-modal-wrap {
+      align-items: stretch;
+    }
+  }
+}
+
+@keyframes ricardo-modal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ricardo-modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translate(0, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
